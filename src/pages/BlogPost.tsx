@@ -9,16 +9,16 @@ const BlogPostPage: React.FC = () => {
 
   if (!post) {
     return (
-      <section className="w-full max-w-2xl mx-auto px-4 m-4">
-        <div className="text-center text-red-600">
-          Error: {slug ? "Post not found" : "No post slug provided"}
-        </div>
-        <div className="text-center mt-4">
+      <section className="w-full max-w-2xl mx-auto px-6 py-12">
+        <p className="text-sm text-neutral-600">
+          {slug ? "Post not found." : "No post slug provided."}
+        </p>
+        <div className="mt-4">
           <Link
             to="/blog"
-            className="text-green-600 hover:text-green-700 underline underline-offset-2"
+            className="text-sm text-neutral-500 hover:text-neutral-900 transition-colors"
           >
-            ← back to blog
+            ← back to writing
           </Link>
         </div>
       </section>
@@ -26,68 +26,52 @@ const BlogPostPage: React.FC = () => {
   }
 
   return (
-    <section className="w-full max-w-full sm:max-w-4xl mx-auto px-0 sm:px-4 m-4">
-      <div className="absolute inset-0 bg-gradient-to-br from-neutral-50 via-white to-neutral-100 -z-10 rounded-lg opacity-70" />
-      <div className="relative border border-neutral-200/60 rounded-lg p-8 bg-white/85 backdrop-blur-sm shadow-sm ring-1 ring-neutral-100/80">
-        {/* Back link */}
-        <div className="mb-6">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 text-neutral-600 hover:text-green-600 text-sm transition-colors"
-          >
-            <span>←</span>
-            <span>back to blog</span>
-          </Link>
+    <article className="w-full max-w-2xl mx-auto px-6 py-10 sm:py-12">
+      <div className="mb-8">
+        <Link
+          to="/blog"
+          className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-neutral-900 transition-colors"
+        >
+          <span>←</span>
+          <span>Writing</span>
+        </Link>
+      </div>
+
+      <header className="mb-8 pb-8 border-b border-neutral-100">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 leading-tight mb-3">
+          {post.meta.title}
+        </h1>
+
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-400">
+          <time dateTime={post.meta.publish_date} className="tabular-nums">
+            {new Date(post.meta.publish_date).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </time>
+
+          {post.meta.tags.length > 0 && (
+            <>
+              <span>·</span>
+              <span className="text-neutral-400">
+                {post.meta.tags.join(", ")}
+              </span>
+            </>
+          )}
         </div>
 
-        {/* Post header */}
-        <header className="mb-10 space-y-6">
-          <h1 className="text-3xl font-semibold text-neutral-900 leading-tight">
-            {post.meta.title}
-          </h1>
+        {post.meta.description && (
+          <p className="mt-4 text-lg leading-snug font-serif italic text-neutral-600">
+            {post.meta.description}
+          </p>
+        )}
+      </header>
 
-          <div className="flex flex-wrap items-center gap-4 text-sm text-neutral-500">
-            <time dateTime={post.meta.publish_date}>
-              {new Date(post.meta.publish_date).toLocaleDateString(
-                "en-US",
-                {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                }
-              )}
-            </time>
-
-            {post.meta.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {post.meta.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-block bg-neutral-100 text-neutral-600 px-3 py-1 rounded-full text-xs font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {post.meta.description && (
-            <p className="text-neutral-600 text-lg italic border-l-4 border-green-200 pl-6 py-3 bg-green-50/50 rounded-r-lg">
-              {post.meta.description}
-            </p>
-          )}
-        </header>
-
-        {/* Post content with enhanced markdown rendering */}
-        <article className="max-w-none">
-          <MarkdownRenderer
-            content={post.content}
-            className="space-y-6"
-          />
-        </article>
+      <div className="max-w-none">
+        <MarkdownRenderer content={post.content} className="space-y-5" />
       </div>
-    </section>
+    </article>
   );
 };
 
