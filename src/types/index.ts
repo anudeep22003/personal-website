@@ -1,22 +1,3 @@
-export interface TocItem {
-  id: string;
-  label: string;
-}
-
-export interface TableOfContentsProps {
-  items: TocItem[];
-  activeSection: string;
-  onSectionClick: (id: string) => void;
-  className?: string;
-}
-
-export interface ContentSectionProps {
-  id: string;
-  title: string;
-  children: React.ReactNode;
-  className?: string;
-}
-
 export interface BlogMeta {
   slug: string;
   title: string;
@@ -29,4 +10,25 @@ export interface BlogMeta {
 export interface BlogPost {
   meta: BlogMeta;
   content: string;
+}
+
+export interface HomeHighlight {
+  name: string;
+  desc: string;
+  aside?: string;
+  href: string;
+}
+
+export interface HomePhoto {
+  src: string;
+  alt: string;
+}
+
+export interface HomeContent {
+  introPrefix: string;
+  roles: string[];
+  bio: string;
+  highlightsHeading: string;
+  highlights: HomeHighlight[];
+  photo: HomePhoto;
 }
