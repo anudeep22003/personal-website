@@ -10,15 +10,15 @@ const BlogPostPage: React.FC = () => {
   if (!post) {
     return (
       <section className="w-full max-w-2xl mx-auto px-6 py-12">
-        <p className="text-sm text-neutral-600">
+        <p className="text-lg text-neutral-600">
           {slug ? "Post not found." : "No post slug provided."}
         </p>
         <div className="mt-4">
           <Link
-            to="/blog"
-            className="text-sm text-neutral-500 hover:text-neutral-900 transition-colors"
+            to="/writings"
+            className="text-base text-neutral-500 hover:text-black transition-colors"
           >
-            ← back to writing
+            ← Writings
           </Link>
         </div>
       </section>
@@ -26,23 +26,23 @@ const BlogPostPage: React.FC = () => {
   }
 
   return (
-    <article className="w-full max-w-2xl mx-auto px-6 py-10 sm:py-12">
+    <article className="w-full max-w-2xl mx-auto px-6 py-4 sm:py-6">
       <div className="mb-8">
         <Link
-          to="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-neutral-900 transition-colors"
+          to="/writings"
+          className="inline-flex items-center gap-1.5 text-base text-neutral-400 hover:text-black transition-colors"
         >
           <span>←</span>
-          <span>Writing</span>
+          <span>Writings</span>
         </Link>
       </div>
 
-      <header className="mb-8 pb-8 border-b border-neutral-100">
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 leading-tight mb-3">
+      <header className="mb-10 pb-8 border-b border-neutral-200/70">
+        <h1 className="text-3xl font-bold tracking-tight text-black leading-tight mb-3">
           {post.meta.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-400">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-neutral-500">
           <time dateTime={post.meta.publish_date} className="tabular-nums">
             {new Date(post.meta.publish_date).toLocaleDateString("en-US", {
               year: "numeric",
@@ -53,8 +53,8 @@ const BlogPostPage: React.FC = () => {
 
           {post.meta.tags.length > 0 && (
             <>
-              <span>·</span>
-              <span className="text-neutral-400">
+              <span className="text-neutral-300">·</span>
+              <span className="text-neutral-400 text-sm">
                 {post.meta.tags.join(", ")}
               </span>
             </>
@@ -69,7 +69,7 @@ const BlogPostPage: React.FC = () => {
       </header>
 
       <div className="max-w-none">
-        <MarkdownRenderer content={post.content} className="space-y-5" />
+        <MarkdownRenderer content={post.content} />
       </div>
     </article>
   );

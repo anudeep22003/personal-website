@@ -21,8 +21,12 @@ photo:
   alt: "Anudeep Yegireddi"
 ---
 
-I’m drawn to the intersection of *human creativity* and *machine intelligence*. Previously at Yale and Apple across computer science, product management, and two exits, my path has taken me from product thinking to building systems that feel alive—where the whole becomes greater than the sum of its parts.
+I’m drawn to the intersection of human creativity and machine intelligence. I live in London and most recently worked as a product engineer at a startup building core infrastructure for agentic AI systems. There, I built the context layer, an authenticated tools server, and the user interface that customers used to interact with the AI.
 
-I work best by decomposing complex problems to first principles across computer science, biology, and physics. Combining *systems thinking* with product intuition—and learning rapidly alongside AI—I like diving deep, adapting quickly, and building from the ground up.
+Four years ago, I was a PM in San Francisco. The release of GPT-3 in 2021 inspired me to quit my job and relearn engineering from the ground up. Since then, I have started and failed at two companies, worked as a founding engineer at one, and served as a product engineer at another.
 
-Right now, I’m focused on *autonomous AI agents*, self-improving systems, semantic interfaces, and biologically inspired cognitive architectures—tools that help talented people unlock their potential.
+What surprised even me was how deeply I fell in love with programming. It felt as though a long-suppressed creativity within me had finally found expression. What I particularly love is how software reflects the shape of your understanding of a problem. It is a tool to probe, just as much as it is a tool to measure. It can be both the observer and the observed.
+
+I completed my undergraduate degree in Computer Science at the Birla Institute of Technology, India, and earned my MBA from Yale University.
+
+As an engineer, I am interested in systems engineering, reinforcement learning, post-training, and distributed systems. In my spare time, I like to draw boxes, read books on biology, visit museums, watch anime, and build toys. I also have a fondness for old things.

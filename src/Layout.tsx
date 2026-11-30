@@ -1,7 +1,7 @@
 import { Link, Outlet, useLocation } from "react-router";
 
 const navLinks = [
-  { label: "Writing", href: "/blog" },
+  { label: "Writings", href: "/writings" },
   { label: "Resume", href: "/resume" },
 ];
 

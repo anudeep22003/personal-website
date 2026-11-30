@@ -32,7 +32,7 @@ function formatDate(dateStr: string): string {
 const PostRow: React.FC<{ post: BlogMeta }> = ({ post }) => (
   <article>
     <Link
-      to={`/blog/${post.slug}`}
+      to={`/writings/${post.slug}`}
       className="group block -mx-3 px-3 py-3 rounded-lg hover:bg-neutral-100/70 transition-colors"
     >
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
@@ -108,7 +108,7 @@ const BlogListPage: React.FC = () => {
     <section className="w-full max-w-2xl mx-auto px-6 py-10 sm:py-12">
       <header className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight text-black mb-2">
-          Writing
+          Writings
         </h1>
         <p className="text-lg font-serif italic text-neutral-600">
           Thoughts on AI, systems, and human potential.
@@ -148,9 +148,12 @@ const BlogListPage: React.FC = () => {
         <div className="space-y-12">
           {technicalPosts.length > 0 && (
             <div>
-              <h2 className="text-2xl font-bold text-black mb-4">
-                Technical
-              </h2>
+              <div className="flex items-baseline gap-3 mb-4">
+                <h2 className="text-2xl font-bold text-black">Technical</h2>
+                <span className="text-base font-serif italic text-neutral-400">
+                  AI-assisted
+                </span>
+              </div>
               <div className="space-y-1">
                 {technicalPosts.map((post) => (
                   <PostRow key={post.slug} post={post} />
@@ -161,9 +164,12 @@ const BlogListPage: React.FC = () => {
 
           {personalPosts.length > 0 && (
             <div>
-              <h2 className="text-2xl font-bold text-black mb-4">
-                Personal
-              </h2>
+              <div className="flex items-baseline gap-3 mb-4">
+                <h2 className="text-2xl font-bold text-black">Personal</h2>
+                <span className="text-base font-serif italic text-neutral-400">
+                  Handwritten
+                </span>
+              </div>
               <div className="space-y-1">
                 {personalPosts.map((post) => (
                   <PostRow key={post.slug} post={post} />
@@ -175,10 +181,20 @@ const BlogListPage: React.FC = () => {
       ) : filteredPosts.length === 0 ? (
         <div className="text-sm text-neutral-500">No posts found.</div>
       ) : (
-        <div className="space-y-1">
-          {filteredPosts.map((post) => (
-            <PostRow key={post.slug} post={post} />
-          ))}
+        <div>
+          <div className="flex items-baseline gap-3 mb-4">
+            <h2 className="text-2xl font-bold text-black">
+              {FILTERS.find((f) => f.key === activeFilter)?.label}
+            </h2>
+            <span className="text-base font-serif italic text-neutral-400">
+              {activeFilter === "technical" ? "AI-assisted" : "Handwritten"}
+            </span>
+          </div>
+          <div className="space-y-1">
+            {filteredPosts.map((post) => (
+              <PostRow key={post.slug} post={post} />
+            ))}
+          </div>
         </div>
       )}
     </section>

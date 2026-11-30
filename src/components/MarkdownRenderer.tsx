@@ -168,7 +168,7 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   h1({ children }: any) {
     return (
-      <h1 className="text-3xl font-semibold text-neutral-900 mt-12 mb-6 pb-3 border-b border-neutral-200/60 first:mt-0">
+      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-black mt-12 mb-5 first:mt-0">
         {children}
       </h1>
     );
@@ -177,7 +177,7 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   h2({ children }: any) {
     return (
-      <h2 className="text-2xl font-semibold text-neutral-900 mt-10 mb-4 pb-2 border-b border-neutral-200/40">
+      <h2 className="text-2xl font-bold tracking-tight text-black mt-12 mb-4">
         {children}
       </h2>
     );
@@ -186,7 +186,7 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   h3({ children }: any) {
     return (
-      <h3 className="text-xl font-medium text-neutral-900 mt-8 mb-3">
+      <h3 className="text-xl font-semibold tracking-tight text-black mt-9 mb-3">
         {children}
       </h3>
     );
@@ -195,19 +195,19 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   h4({ children }: any) {
     return (
-      <h4 className="text-lg font-medium text-neutral-900 mt-6 mb-2">
+      <h4 className="text-lg font-semibold text-black mt-7 mb-2">
         {children}
       </h4>
     );
   },
 
-  // Enhanced blockquotes/callouts
+  // Minimal blockquotes
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   blockquote({ children }: any) {
     return (
-      <div className="my-6 border-l-4 border-green-300 bg-green-50/50 p-4 rounded-r-lg">
-        <div className="text-neutral-700 italic">{children}</div>
-      </div>
+      <blockquote className="my-6 border-l-2 border-neutral-300 pl-5 text-neutral-600 font-serif italic">
+        {children}
+      </blockquote>
     );
   },
 
@@ -215,9 +215,19 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   p({ children }: any) {
     return (
-      <p className="text-neutral-700 leading-relaxed mb-4 last:mb-0">
+      <p className="text-lg text-neutral-800 leading-relaxed mb-5 last:mb-0">
         {children}
       </p>
+    );
+  },
+
+  // Newsreader italic emphasis matching homepage
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  em({ children }: any) {
+    return (
+      <em className="font-serif italic text-[110%] leading-none">
+        {children}
+      </em>
     );
   },
 
@@ -225,7 +235,7 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ul({ children }: any) {
     return (
-      <ul className="list-disc list-outside space-y-2 my-4 text-neutral-700 pl-6">
+      <ul className="list-disc list-outside space-y-2 my-5 text-lg text-neutral-800 pl-6">
         {children}
       </ul>
     );
@@ -234,7 +244,7 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ol({ children }: any) {
     return (
-      <ol className="list-decimal list-outside space-y-2 my-4 text-neutral-700 pl-6">
+      <ol className="list-decimal list-outside space-y-2 my-5 text-lg text-neutral-800 pl-6">
         {children}
       </ol>
     );
@@ -245,7 +255,7 @@ const components = {
     return <li className="leading-relaxed">{children}</li>;
   },
 
-  // Enhanced links
+  // Minimal monochrome links
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   a({ href, children }: any) {
     const isExternal = href?.startsWith("http");
@@ -254,32 +264,27 @@ const components = {
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="text-green-600 hover:text-green-700 underline underline-offset-2 transition-colors"
+        className="text-black underline underline-offset-[3px] decoration-neutral-400 hover:decoration-black transition-colors"
       >
         {children}
-        {isExternal && (
-          <span className="inline-block ml-1 text-xs">↗</span>
-        )}
       </a>
     );
   },
 
-  // Enhanced images with captions
+  // Clean unboxed images with captions
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   img({ src, alt, title }: any) {
     return (
       <figure className="my-8">
-        <div className="rounded-lg overflow-hidden border border-neutral-200/60 shadow-sm">
-          <img
-            src={src}
-            alt={alt}
-            title={title}
-            className="w-full h-auto"
-            loading="lazy"
-          />
-        </div>
+        <img
+          src={src}
+          alt={alt}
+          title={title}
+          className="w-full h-auto"
+          loading="lazy"
+        />
         {(alt || title) && (
-          <figcaption className="text-center text-sm text-neutral-600 mt-2 italic">
+          <figcaption className="text-center text-base font-serif italic text-neutral-500 mt-2">
             {title || alt}
           </figcaption>
         )}

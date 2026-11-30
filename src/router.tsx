@@ -18,11 +18,11 @@ export const routes = [
         element: <ResumePage />,
       },
       {
-        path: "/blog",
+        path: "/writings",
         element: <BlogListPage />,
       },
       {
-        path: "/blog/:slug",
+        path: "/writings/:slug",
         element: <BlogPostPage />,
       },
     ],
