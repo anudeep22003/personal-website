@@ -2,8 +2,6 @@ import { createBrowserRouter } from "react-router";
 import Homepage from "./pages/Homepage";
 import RootLayout from "./Layout";
 import ResumePage from "./pages/Resume";
-import AboutPage from "./pages/About";
-import ProfessionalHistory from "./pages/ProfessionalHistory";
 import BlogListPage from "./pages/BlogList";
 import BlogPostPage from "./pages/BlogPost";
 
@@ -18,14 +16,6 @@ export const routes = [
       {
         path: "/resume",
         element: <ResumePage />,
-      },
-      {
-        path: "/about",
-        element: <AboutPage />,
-      },
-      {
-        path: "/history",
-        element: <ProfessionalHistory />,
       },
       {
         path: "/blog",
