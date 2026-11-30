@@ -41,6 +41,7 @@ const BlogListPage: React.FC = () => {
                     {new Date(post.publish_date).toLocaleDateString(
                       "en-US",
                       {
+                        year: "numeric",
                         month: "short",
                         day: "numeric",
                       }

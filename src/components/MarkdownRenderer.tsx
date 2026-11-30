@@ -225,7 +225,7 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ul({ children }: any) {
     return (
-      <ul className="list-disc list-inside space-y-2 my-4 text-neutral-700 ml-4">
+      <ul className="list-disc list-outside space-y-2 my-4 text-neutral-700 pl-6">
         {children}
       </ul>
     );
@@ -234,7 +234,7 @@ const components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ol({ children }: any) {
     return (
-      <ol className="list-decimal list-inside space-y-2 my-4 text-neutral-700 ml-4">
+      <ol className="list-decimal list-outside space-y-2 my-4 text-neutral-700 pl-6">
         {children}
       </ol>
     );
