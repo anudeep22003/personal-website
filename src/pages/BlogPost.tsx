@@ -1,69 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useParams, Link } from "react-router";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
-import { BACKEND_URL } from "@/constants";
-
-interface BlogMeta {
-  slug: string;
-  title: string;
-  publish_date: string;
-  description?: string;
-  tags: string[];
-  draft: boolean;
-}
-
-interface BlogPost {
-  meta: BlogMeta;
-  content: string;
-}
+import { getPostBySlug } from "@/lib/blog";
 
 const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const post = slug ? getPostBySlug(slug) : undefined;
 
-  useEffect(() => {
-    const fetchPost = async () => {
-      if (!slug) {
-        setError("No post slug provided");
-        setLoading(false);
-        return;
-      }
-      try {
-        const response = await fetch(
-          `${BACKEND_URL}/v1/content/posts/${slug}`
-        );
-        if (!response.ok) {
-          throw new Error("Post not found");
-        }
-        const data = await response.json();
-        setPost(data);
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Failed to fetch post"
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPost();
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <section className="w-full max-w-2xl mx-auto px-4 m-4">
-        <div className="text-center text-neutral-600">Loading...</div>
-      </section>
-    );
-  }
-
-  if (error || !post) {
+  if (!post) {
     return (
       <section className="w-full max-w-2xl mx-auto px-4 m-4">
         <div className="text-center text-red-600">
-          Error: {error || "Post not found"}
+          Error: {slug ? "Post not found" : "No post slug provided"}
         </div>
         <div className="text-center mt-4">
           <Link

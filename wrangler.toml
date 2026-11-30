@@ -3,4 +3,4 @@ type = "javascript"
 compatibility_date = "2025-07-21"
 
 [site]
-bucket = "./frontend/dist"
+bucket = "./dist"

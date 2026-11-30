@@ -4,81 +4,52 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A personal website with a full-stack architecture:
-- **Frontend**: React + TypeScript + Vite (in `/frontend/`)
-- **Backend**: FastAPI + Python (in `/backend/`)
-- **Deployment**: Cloudflare Workers for static frontend
+A static personal website built with React + TypeScript + Vite and deployed to Cloudflare:
+- **Core Stack**: React 19, TypeScript, Vite 7, React Router v7, Tailwind CSS v4, shadcn/ui
+- **Blog Content**: Static Markdown files with YAML frontmatter in `src/content/blog/`, bundled at build time via `import.meta.glob` and `front-matter`
+- **Deployment**: Static site output in `./dist` deployed to Cloudflare (`wrangler.toml`)
 
 ## Development Commands
 
-### Frontend (React + TypeScript + Vite)
 ```bash
-cd frontend
+npm install        # Install dependencies
 npm run dev        # Start development server with HMR
 npm run build      # TypeScript compilation + Vite production build
 npm run lint       # ESLint with TypeScript support
 npm run preview    # Preview production build locally
 ```
 
-### Backend (FastAPI + Python)
-```bash
-cd backend
-uv sync --dev      # Install dependencies
-uv run mypy .      # Type checking
-uv run ruff check . # Linting
-uv run ruff format . # Formatting
-uv run ruff check --fix . # Auto-fix linting issues
-```
-
 ## Architecture Overview
 
-### Frontend Structure
-- **Router-based SPA**: Uses React Router v7 with nested layouts
-- **Layout System**: `RootLayout` component provides consistent navigation
-- **Page Structure**: Four main routes (/, /resume, /about, /history)
-- **Styling**: Tailwind CSS v4 with shadcn/ui components
-- **Path Alias**: `@/` maps to `src/` directory
+- **Router-based SPA**: Uses React Router v7 (`createBrowserRouter`) with nested layouts in `src/router.tsx`
+- **Layout System**: `RootLayout` in `src/Layout.tsx` provides consistent navigation
+- **Routes**: `/`, `/resume`, `/about`, `/history`, `/blog`, `/blog/:slug`
+- **Path Alias**: `@/` maps to `src/` (configured in `vite.config.ts` and `tsconfig.app.json`)
+- **Blog Loader**: `src/lib/blog.ts` parses `src/content/blog/*.md` at build time and exports `getAllPosts()` and `getPostBySlug(slug)`
+- **Markdown Rendering**: `src/components/MarkdownRenderer.tsx` handles GFM, syntax highlighting, and Mermaid diagrams
 
-### Key Frontend Files
-- `src/main.tsx`: Application entry point with RouterProvider
-- `src/router.tsx`: Route configuration with nested layout structure
-- `src/Layout.tsx`: Root layout with dynamic navigation generation
-- `src/pages/`: Individual page components
-- `vite.config.ts`: Vite configuration with React, Tailwind, and path aliases
+## Adding a New Blog Post
 
-### Backend Structure  
-- **Framework**: FastAPI with Pydantic for data validation
-- **Python Version**: 3.12 with strict typing requirements
-- **Code Quality**: MyPy for type checking, Ruff for linting/formatting
-- **Package Management**: UV for dependency management
+Create a `.md` file in `src/content/blog/<slug>.md` with YAML frontmatter:
 
-### Deployment
-- **Frontend**: Static site deployed via Cloudflare Workers (`wrangler.toml`)
-- **Build Output**: Frontend builds to `./frontend/dist`
+```markdown
+---
+title: "Post Title"
+publish_date: 2025-08-16
+description: "Short summary"
+tags:
+  - ai
+  - engineering
+draft: false
+---
+
+Post content here...
+```
+
+Posts with `draft: true` are hidden from the `/blog` listing.
 
 ## Code Quality Standards
 
-### Frontend
 - ESLint with TypeScript, React Hooks, and React Refresh rules
-- Strict TypeScript configuration split between app and node configs
-- Consistent component organization and naming conventions
-
-### Backend
-- MyPy strict mode with comprehensive type checking
-- Ruff with extensive rule set (88 char line length, Python 3.12 target)
-- Development principles emphasize readability, maintainability, and explicit typing
-
-## Development Workflow
-
-1. **Frontend Development**: Navigate to `frontend/` directory for React work
-2. **Backend Development**: Navigate to `backend/` directory for FastAPI work  
-3. **Testing**: Check project-specific testing approaches in respective directories
-4. **Linting**: Always run linting commands before committing changes
-5. **Build Verification**: Test production builds before deployment
-
-## Utility Scripts
-
-The `/scripts/` directory contains utility scripts for development tasks:
-- File comparison utilities
-- GCP environment setup
-- Git diff automation for commit messages
+- Strict TypeScript configuration split between `tsconfig.app.json` and `tsconfig.node.json`
+- Run `npm run lint` and `npm run build` before committing changes

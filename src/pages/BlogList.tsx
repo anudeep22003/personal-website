@@ -1,57 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Link } from "react-router";
-import { BACKEND_URL } from "@/constants";
-
-interface BlogMeta {
-  slug: string;
-  title: string;
-  publish_date: string;
-  description?: string;
-  tags: string[];
-  draft: boolean;
-}
+import { getAllPosts } from "@/lib/blog";
 
 const BlogListPage: React.FC = () => {
-  const [posts, setPosts] = useState<BlogMeta[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const response = await fetch(`${BACKEND_URL}/v1/content/posts`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch posts");
-        }
-        const data = await response.json();
-        setPosts(data);
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Failed to fetch posts"
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPosts();
-  }, []);
-
-  if (loading) {
-    return (
-      <section className="w-full max-w-2xl mx-auto px-4 m-4">
-        <div className="text-center text-neutral-600">Loading...</div>
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section className="w-full max-w-2xl mx-auto px-4 m-4">
-        <div className="text-center text-red-600">Error: {error}</div>
-      </section>
-    );
-  }
+  const posts = getAllPosts();
 
   return (
     <section className="w-full max-w-2xl mx-auto px-4 m-4">
