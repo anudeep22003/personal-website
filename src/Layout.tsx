@@ -1,8 +1,8 @@
 import { Link, Outlet, useLocation } from "react-router";
 
 const navLinks = [
-  { label: "Writings", href: "/writings" },
-  { label: "Resume", href: "/resume" },
+  { label: "writings", title: "Writings", href: "/writings" },
+  { label: "resume", title: "Resume", href: "/resume" },
 ];
 
 const footerLinks = [
@@ -26,29 +26,46 @@ const footerLinks = [
 const RootLayout = () => {
   const location = useLocation();
 
+  const activeNav = navLinks.find(
+    (link) =>
+      location.pathname === link.href ||
+      location.pathname.startsWith(`${link.href}/`)
+  );
+
   return (
     <div className="flex flex-col min-h-screen bg-white text-black font-sans antialiased">
       <header className="w-full max-w-2xl mx-auto px-6 pt-12 pb-8 flex items-baseline justify-between gap-4">
-        <Link
-          to="/"
-          className="text-2xl font-bold tracking-tight text-black hover:text-neutral-700 transition-colors"
-        >
-          Anudeep Yegireddi
-        </Link>
+        <div className="text-2xl tracking-tight text-black">
+          <Link
+            to="/"
+            className="font-bold hover:text-neutral-700 transition-colors"
+          >
+            Anudeep Yegireddi
+          </Link>
+          {activeNav && (
+            <>
+              <span className="text-neutral-300 font-light mx-2">—</span>
+              <Link
+                to={activeNav.href}
+                className="font-light text-black hover:text-neutral-600 transition-colors"
+              >
+                {activeNav.title}
+              </Link>
+            </>
+          )}
+        </div>
 
         <nav className="flex items-center gap-6">
           {navLinks.map((link) => {
-            const isActive =
-              location.pathname === link.href ||
-              location.pathname.startsWith(`${link.href}/`);
+            const isActive = activeNav?.href === link.href;
             return (
               <Link
                 key={link.href}
                 to={link.href}
-                className={`text-base transition-colors ${
+                className={`text-base lowercase transition-colors ${
                   isActive
                     ? "text-black"
-                    : "text-neutral-400 hover:text-black"
+                    : "text-neutral-500 hover:text-black"
                 }`}
               >
                 {link.label}

@@ -105,15 +105,10 @@ const BlogListPage: React.FC = () => {
   }, [activeFilter, posts, technicalPosts, personalPosts, randomMusingPosts]);
 
   return (
-    <section className="w-full max-w-2xl mx-auto px-6 py-10 sm:py-12">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-black mb-2">
-          Writings
-        </h1>
-        <p className="text-lg font-serif italic text-neutral-600">
-          Thoughts on AI, systems, and human potential.
-        </p>
-      </header>
+    <section className="w-full max-w-2xl mx-auto px-6 py-4 sm:py-6">
+      <p className="text-lg font-serif italic text-neutral-600 mb-6">
+        Thoughts on AI, systems, and human potential.
+      </p>
 
       <div className="flex flex-wrap items-center gap-1.5 mb-10">
         {FILTERS.map(({ key, label }) => {
